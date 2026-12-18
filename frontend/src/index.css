@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --hv-bg: #F7F8FA;
+  --hv-sidebar: #FFFFFF;
+  --hv-card: #FFFFFF;
+  --hv-surface-subtle: #F1F3F6;
+  --hv-border: #E8EBEF;
+  --hv-text: #171A20;
+  --hv-text-muted: #6B7280;
+  --hv-accent: #12866F;
+  --hv-accent-hover: #0E6F5C;
+  --hv-accent-soft: rgba(18, 134, 111, 0.10);
+  --hv-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.04);
+}
+
+html.dark {
+  color-scheme: dark;
+  --hv-bg: #0B0D10;
+  --hv-sidebar: #101318;
+  --hv-card: #151A21;
+  --hv-surface-subtle: #1B212A;
+  --hv-border: #252B34;
+  --hv-text: #F5F7FA;
+  --hv-text-muted: #929BA8;
+  --hv-accent: #16A085;
+  --hv-accent-hover: #138B73;
+  --hv-accent-soft: rgba(22, 160, 133, 0.14);
+  --hv-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--hv-border);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--hv-bg);
+  color: var(--hv-text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+  width: 100%;
+}
+
+/* Native <dialog> scroll containment & backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--hv-border);
+  border-radius: 12px;
+  background: var(--hv-card);
+  color: var(--hv-text);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+}
+
+dialog::backdrop {
+  background: rgba(7, 9, 12, 0.65);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Subtle custom scrollbars matching active theme */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hv-border);
+  border-radius: 999px;
+}

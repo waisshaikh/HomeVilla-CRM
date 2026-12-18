@@ -1,0 +1,525 @@
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pinyon Script";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/pinyonscript/v24/6xKpdSJbL9-e9LuoeQiDRQR8WOXaOg.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2") format("woff2");
+}
+
+.hv-verane-root {
+  --sky: #6372c8;
+  --room: #151f3f;
+  --s: 1;
+  --travel: 340vh;
+
+  position: relative;
+  width: 100%;
+  height: calc(100vh + var(--travel));
+  background: var(--room);
+  color: #ffffff;
+  font-family: "Poppins", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  z-index: 1;
+}
+
+.hv-verane-root *,
+.hv-verane-root *::before,
+.hv-verane-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.hv-verane-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hv-verane-root button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.hv-verane-root .stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--sky);
+  contain: layout style paint;
+}
+
+/* Header Navigation inside sticky stage */
+.hv-verane-root header.nav {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hv-verane-root header.nav > * {
+  position: absolute;
+  pointer-events: auto;
+}
+
+.hv-verane-root a.v-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: calc(3px * var(--s)) calc(9px * var(--s));
+  border-radius: calc(9px * var(--s));
+  box-shadow: 0 calc(4px * var(--s)) calc(16px * var(--s)) rgba(16, 18, 48, 0.25);
+}
+
+.hv-verane-root a.v-logo img {
+  height: max(22px, calc(28px * var(--s)));
+  width: auto;
+  max-width: calc(130px * var(--s));
+  display: block;
+  object-fit: contain;
+}
+
+.hv-verane-root nav.pill {
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: calc(5px * var(--s));
+  gap: calc(4px * var(--s));
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.hv-verane-root nav.pill a {
+  font-weight: 400;
+  font-size: max(11px, calc(15px * var(--s)));
+  padding: calc(10px * var(--s)) calc(20px * var(--s));
+  line-height: 1.1;
+  border-radius: 999px;
+  color: #ffffff;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hv-verane-root nav.pill a:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.hv-verane-root nav.pill a.active {
+  background: #ffffff;
+  color: #2b2a52;
+  font-weight: 500;
+}
+
+.hv-verane-root .v-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8px * var(--s));
+  font-weight: 400;
+  font-size: max(11px, calc(15px * var(--s)));
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.hv-verane-root .v-lang svg {
+  width: max(16px, calc(24px * var(--s)));
+  height: max(16px, calc(24px * var(--s)));
+  display: block;
+}
+
+.hv-verane-root a.v-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #2b2a52;
+  font-weight: 500;
+  font-size: max(11px, calc(15px * var(--s)));
+  padding: calc(12px * var(--s)) calc(21px * var(--s));
+  line-height: 1.1;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 calc(4px * var(--s)) calc(14px * var(--s)) rgba(16, 18, 48, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.hv-verane-root a.v-cta:hover {
+  background: #f3f4ff;
+}
+
+.hv-verane-root.phone nav.pill a {
+  font-size: max(11.5px, calc(12px * var(--s)));
+  padding: calc(8px * var(--s)) max(9px, calc(11px * var(--s)));
+}
+
+/* Transformed Stage Layers */
+.hv-verane-root #view,
+.hv-verane-root #head,
+.hv-verane-root #tower,
+.hv-verane-root #script,
+.hv-verane-root #room,
+.hv-verane-root article.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.hv-verane-root #view {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hv-verane-root .sky {
+  position: absolute;
+  background: linear-gradient(
+    to bottom,
+    rgb(98, 115, 201) 0%,
+    rgb(98, 115, 201) 38.9%,
+    rgb(103, 118, 203) 41.1%,
+    rgb(110, 121, 206) 43.4%,
+    rgb(117, 124, 208) 45.7%,
+    rgb(125, 127, 210) 48%,
+    rgb(133, 131, 211) 50.3%,
+    rgb(141, 134, 211) 52.6%,
+    rgb(148, 136, 212) 54.9%,
+    rgb(156, 139, 212) 57.2%,
+    rgb(165, 142, 210) 59.5%,
+    rgb(175, 144, 208) 61.8%,
+    rgb(187, 148, 204) 64.1%,
+    rgb(196, 150, 199) 66.4%,
+    rgb(204, 153, 195) 68.7%,
+    rgb(210, 154, 189) 71%,
+    rgb(215, 155, 184) 73.2%,
+    rgb(220, 155, 178) 75.6%,
+    rgb(224, 152, 171) 77.9%,
+    rgb(227, 148, 163) 80.1%,
+    rgb(227, 148, 163) 100%
+  );
+  pointer-events: none;
+}
+
+.hv-verane-root #heroImg,
+.hv-verane-root #heroVid,
+.hv-verane-root #towerImg {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+.hv-verane-root #heroImg,
+.hv-verane-root #heroVid {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 61%, #000 65.2%);
+  mask-image: linear-gradient(to bottom, transparent 61%, #000 65.2%);
+}
+
+.hv-verane-root #heroVid {
+  object-fit: fill;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hv-verane-root #heroVid.on {
+  opacity: 1;
+}
+
+/* Headline sits behind tower */
+.hv-verane-root #head {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hv-verane-root #word {
+  display: inline-block;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 330;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transform-origin: 0 0;
+}
+
+/* Tower copy in front of headline */
+.hv-verane-root #tower {
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hv-verane-root #towerImg {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Script "Invest in" sits in front of the tower */
+.hv-verane-root #script {
+  z-index: 4;
+  font-family: "Pinyon Script", cursive;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Room overlay layer */
+.hv-verane-root #room {
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: linear-gradient(to bottom, transparent 75%, #4a3d6a 75%);
+}
+
+.hv-verane-root #room::before {
+  content: "";
+  position: absolute;
+  left: -4000px;
+  right: -4000px;
+  bottom: 100%;
+  height: 4000px;
+  background: var(--room);
+  pointer-events: none;
+}
+
+.hv-verane-root #room::after {
+  content: "";
+  position: absolute;
+  left: -4000px;
+  right: -4000px;
+  top: calc(100% - 2px);
+  height: 2400px;
+  background: linear-gradient(#4a3d6a, #2e2850 900px, #221d40);
+  pointer-events: none;
+}
+
+.hv-verane-root #room .side-ext {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 4000px;
+  background: linear-gradient(to bottom, #151f3f 0%, #121b3b 58%, #272548 61%, #4a3d6a 100%);
+  pointer-events: none;
+}
+
+.hv-verane-root #room .side-ext.left {
+  right: 100%;
+}
+
+.hv-verane-root #room .side-ext.right {
+  left: 100%;
+}
+
+.hv-verane-root #roomCv {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+}
+
+/* 4 Floating White Property Cards in Room Finale */
+.hv-verane-root article.card {
+  --cs: var(--s);
+  --ph: 1;
+  z-index: 10;
+  width: calc(266px * var(--cs));
+  border-radius: calc(24px * var(--cs));
+  padding: calc(12px * var(--cs)) calc(12px * var(--cs)) calc(18px * var(--cs));
+  background: #ffffff;
+  box-shadow: 0 calc(14px * var(--cs)) calc(40px * var(--cs)) rgba(8, 10, 40, 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hv-verane-root article.card.ready {
+  pointer-events: auto;
+}
+
+.hv-verane-root article.card .card-link {
+  display: block;
+}
+
+.hv-verane-root article.card .photo {
+  width: 100%;
+  height: calc(150px * var(--cs) * var(--ph));
+  border-radius: calc(18px * var(--cs));
+  background-size: 205% 205%;
+  background-color: #2c2d4a;
+}
+
+.hv-verane-root article.card .meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(8px * var(--cs));
+  padding: calc(9px * var(--cs)) calc(6px * var(--cs)) 0;
+}
+
+.hv-verane-root article.card .meta-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.hv-verane-root article.card .title {
+  font-weight: 500;
+  font-size: max(12px, calc(14px * var(--cs)));
+  color: #24233a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hv-verane-root article.card .sub {
+  font-weight: 400;
+  font-size: max(11px, calc(12.5px * var(--cs)));
+  color: #a3a2b3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hv-verane-root article.card .price {
+  font-weight: 400;
+  font-size: max(12px, calc(16px * var(--cs)));
+  color: #8e8da0;
+  padding-left: calc(12px * var(--cs));
+  border-left: 1px solid #e6e5ee;
+  line-height: 2;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hv-verane-root article.card.compact .meta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(2px * var(--cs));
+}
+
+.hv-verane-root article.card.compact .meta-left {
+  width: 100%;
+}
+
+.hv-verane-root article.card.compact .price {
+  padding-left: 0;
+  border-left: 0;
+  line-height: 1.35;
+}
+
+.hv-verane-root article.card .specs {
+  display: flex;
+  align-items: center;
+  padding: calc(10px * var(--cs)) calc(6px * var(--cs)) 0;
+  gap: calc(22px * var(--cs));
+  font-weight: 400;
+  font-size: max(11px, calc(12px * var(--cs)));
+  color: #55546a;
+}
+
+.hv-verane-root article.card.compact .specs {
+  gap: max(7px, calc(16px * var(--cs)));
+}
+
+.hv-verane-root article.card .spec-item {
+  display: inline-flex;
+  align-items: center;
+  gap: max(3px, calc(5px * var(--cs)));
+  white-space: nowrap;
+}
+
+.hv-verane-root article.card .spec-item svg {
+  width: max(13px, calc(16px * var(--cs)));
+  height: max(13px, calc(16px * var(--cs)));
+  flex-shrink: 0;
+}
+
+/* Subtle bottom scroll cue at the end of the room reveal */
+.hv-verane-root .scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(12px, calc(18px * var(--s)));
+  transform: translateX(-50%);
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(21, 31, 63, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.hv-verane-root .scroll-hint.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hv-verane-root.hv-reduced-motion #heroVid {
+  display: none !important;
+}
+
+.hv-verane-root.hv-reduced-motion * {
+  transition: none !important;
+}
